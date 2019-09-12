@@ -18,8 +18,8 @@ To sign in:
 2. Insert MicroSD card.
 3. Boot board.
 4. In MacOS:
-  1. `ls -l /dev/tty.usbserial*`
-  2. `screen /dev/tty.usbserial-... 115200`
+    1. `ls -l /dev/tty.usbserial*`
+    2. `screen /dev/tty.usbserial-... 115200`
 4. Sign in as root (no password). It’s also on the network but at a dynamic address, use `ifconfig` from serial. Can just ssh to root@.
 5. To quit screen, type `CTRL-A CTRL-\` to quit altogether, or `CTRL-A CTRL-D` to detach.
 
