@@ -7,7 +7,7 @@ Lawrence has a revision C.
 
 Components:
 
-* [Cyclone V SoC](Cyclone V Soc)
+* [[Cyclone V SoC]]
 * ADV7513, which supports all video formats up to 1080p (1920x1080) and UXGA (1600x1200). Looks like it’s controlled via I2C and fed pixels on the fly (24-bit color, HS, VS, DE).
 * 1 GB SDRAM
 * 800 MHz dual-core ARM Cortex-A9 (HPS)
