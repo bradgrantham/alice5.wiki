@@ -11,5 +11,3 @@ instead says:
 `CFG_CXXFLAGS_STD_NEWEST = -std=c++17`
 
 Lawrence installed Verilator in `$HOME`, so for him `$PREFIX` is `$HOME`.  Brad used the default, so for him `$PREFIX` is `/usr/local/`.
-
-Link to [foo](foo).
