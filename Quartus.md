@@ -1,6 +1,8 @@
 
-1. Install Windows 10.
-1. [Install Quartus Lite 18.1](http://fpgasoftware.intel.com/18.1/?edition=lite&download_manager=direct&platform=windows). (I also downloaded but didn’t install ModelSim and Cyclone V files. Not sure if it’s necessary to download them. They seem to install as part of the Quartus install, but I don’t know if they’re bundled with Quartus or if the Quartus installer uses the files I downloaded.) Install into `C:\`.
+1. Install Windows 10 or Ubuntu 18.04.
+1. [Install Quartus Lite 18.1](http://fpgasoftware.intel.com/18.1/?edition=lite&download_manager=direct&platform=windows). (I also downloaded but didn’t install ModelSim and Cyclone V files. Not sure if it’s necessary to download them. They seem to install as part of the Quartus install, but I don’t know if they’re bundled with Quartus or if the Quartus installer uses the files I downloaded.)
+    * Windows: Install into `C:\`.
+    * Linux: Quartus depends on Qt 4, which depends on libpng12.so (libpng 1.2). [Here's a link](https://www.bitsnbites.eu/installing-intelaltera-quartus-in-ubuntu-17-10/) with brief instructions on downloading, compiling, and installing libpng 1.2.
 1. Unpack the system CD.
     1. Get it [here](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&No=1046&PartNo=4). Look for “DE10-Nano CD-ROM” and get the one for your hardware version.
     1. If using Parallels, don’t unpack in Desktop, that’s shared with macOS and will cause problems later. Unpack in “Documents” or something.
