@@ -14,6 +14,7 @@ More pixel throughput
   * taylor / newton series iteration
   * texture lookup
 * 16-bit floating point
+* hyperthreading (if instruction stalls in long FPU op or texture lookup, bring in other thread of execution) - Yikes!
 
 Better area usage (more cores)
 * round-robin high-area components (FPU, integer divider)
