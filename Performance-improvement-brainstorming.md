@@ -1,7 +1,8 @@
 More pixel throughput
-* elide reads of temps that were immediately previously spilled
+* what compiler optimizations are likely and possible?
+  * elide reads of temps that were immediately previously spilled
+  * use the RISC-V ABI - save temps in callers and not callees
 * figure out long poles in FPU and pipeline those
-* use the RISC-V ABI - save temps in callers and not callees
 * pipeline the main shader core (fetch, decode, execute)
 * multiple cores
 * SIMD operation
@@ -9,8 +10,8 @@ More pixel throughput
   * custom instructions?
   * Use gcc or llvm RISC-V to get vectorization?
 * Use llvm as backend to get optimization
-* instructions to replace long instruction sequences
-  * table lookup
+* custom instructions to replace long instruction sequences
+  * 1D table lookup
   * taylor / newton series iteration
   * texture lookup
 * 16-bit floating point precision only
