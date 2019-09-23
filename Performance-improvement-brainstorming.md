@@ -14,15 +14,15 @@ More pixel throughput
   * 1D table lookup
   * taylor / newton series iteration
   * texture lookup
-* 16-bit floating point precision only
 
-Better area usage (more cores)
-* round-robin high-area components (FPU, integer divider)
+Better area usage (more cores and may allow faster clock)
+* share high-area components among cores (FPU, integer divider, texture cache)
 * shrink instruction "RAM" size (e.g. can 8K work for most shaders?)
 * shrink data RAM size (e.g. can 1K work for most shaders?)
 * shared multiport memory for constants (may increase length of paths from core to constant memory?)
 * set all dials in Quartus to maximum (and run on a Linode or high-clock system)
-* omit denorm operation logic
+* omit FPU denorm operation logic
+* 16-bit floating point precision only
 
 Yikes
 * hyperthreading (if instruction stalls in long FPU op or texture lookup, bring in other thread of execution)
