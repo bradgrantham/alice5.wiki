@@ -1,7 +1,8 @@
 More pixel throughput
 * elide reads of temps that were immediately previously spilled
+* figure out long poles in FPU and pipeline those
 * use the RISC-V ABI - save temps in callers and not callees
-* pipelining
+* pipeline the main shader core (fetch, decode, execute)
 * multiple cores
 * SIMD operation
   * vector extension?
