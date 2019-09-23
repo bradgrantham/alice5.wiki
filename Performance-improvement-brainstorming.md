@@ -1,4 +1,6 @@
 More pixel throughput
+* elide reads of temps that were immediately previously spilled
+* use the RISC-V ABI - save temps in callers and not callees
 * pipelining
 * multiple cores
 * SIMD operation
