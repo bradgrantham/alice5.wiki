@@ -13,6 +13,7 @@ More pixel throughput
   * taylor / newton series iteration
   * texture lookup
 * 16-bit floating point
+
 Better area usage (more cores)
 * round-robin high-area components (FPU, integer divider)
 * shrink instruction "RAM" size
