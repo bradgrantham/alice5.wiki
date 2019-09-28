@@ -2,6 +2,7 @@ Resources:
 
 * [Product page](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&No=1046)
 * [Downloads](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&No=1046&PartNo=4)
+* [Digikey resource page](https://www.digikey.com/eewiki/display/linuxonarm/DE10-Nano+Kit)
 
 Lawrence has a revision C.
 
