@@ -25,7 +25,7 @@ Better area usage (more cores and may allow faster clock)
 * 16-bit floating point precision only
 * Use C extension (compressed 16-bit operations) to reduce amount of memory used for instructions
   * C provides only integer instructions and control flow.
-  * Might bring in a handful of % - 5% was reported for CPU2000 benchmark but CPU2000 is also mostly integer...
+  * Might bring in a handful of % - 5% was reported for SPECInt2006 but mostly integer...
 
 Yikes
 * hyperthreading (if instruction stalls in long FPU op or texture lookup, bring in other thread of execution)
