@@ -1,3 +1,9 @@
+# Compiling with gcc
+
+`~/Downloads/gnu-mcu-eclipse/riscv-none-gcc/8.1.0-2-20181019-0952/bin/riscv-none-embed-gcc -O2 -mabi=ilp32f -march=rv32if -ffast-math -fno-math-errno -S refract.c`
+
+(This will produce fused multiply-adds, which we don't currently implement...)
+
 # Problems with gcc’s assembly output
 
 I've spent some time looking into writing the initial library functions in C.  Here are some issues with the assembly output from gcc.  The worst are from gcc implementing the recommended calling convention.
