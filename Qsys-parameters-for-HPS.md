@@ -179,3 +179,30 @@ When creating an HPS module in Qsys for the DE10-Nano, use these parameters:
     * tFAW: 37.5 ns
     * tRRD: 7.5 ns
     * tRTP: 7.5 ns
+  * **Board Settings**
+    * **Setup and Hold Derating**
+      * Derating method: Use Altera's default settings
+      * CK: 2
+      * Address and command slew rate: 1
+      * DQS: 2
+      * DQ slew rate: 1
+      * tIS: 0.325 ns
+      * tIH: 0.35 ns
+      * tDS: 0.2 ns
+      * tDH: 0.225 ns
+    * **Channel Signal Integrity**
+      * Derating Method: Use Altera's default settings
+      * All 0 ns
+    * **Board Skews**
+      * Maximum CK delay to DIMM/device: 0.6 ns
+      * Maximum DQS delay to DIMM/device: 0.6 ns
+      * Minimum delay difference between CK and DQS: -0.01 ns
+      * Maximum delay difference between CK and DQS: 0.01 ns
+      * Maximum skew within DQS group: 0.02 ns
+      * Maximum skew between DQS groups: 0.02 ns
+      * Average delay difference between DQ and DQS: 0 ns
+      * Maximum skew within address and command bus: 0.02 ns
+      * Average delay difference between address and command and CK: 0 ns
+
+
+     
