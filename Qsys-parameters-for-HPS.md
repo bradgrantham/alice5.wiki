@@ -118,7 +118,64 @@ When creating an HPS module in Qsys for the DE10-Nano, use these parameters:
       * HPS-to-FPGA user 0 clock frequency: 100 MHz
       * HPS-to-FPGA user 1 clock frequency: 100 MHz
       * HPS-to-FPGA user 2 clock frequency: 100 MHz
-
-
-
-
+* **SDRAM**
+  * SDRAM Protocol: DDR3
+  * **PHY Settings**
+    * **Clocks**
+      * Memory clock frequency: 400 MHz
+      * Checkbox off
+      * Achieved memory clock frequency: 400 MHz
+      * PLL reference clock frequency: 25 MHz
+    * **Advanced PHY Settings**
+      * Supply Voltage: 1.5V DDR3
+      * I/O standard: SSTL-15
+  * **Memory Parameters**
+    * Memory vendor: Other
+    * Memory format: Discrete Device
+    * Memory device speed grade: 800 MHz
+    * Total interface width: 32
+    * Number of DQS groups: 4
+    * Number of chip select/depth expansion: 1
+    * Number of clocks: 1
+    * Row address width: 15
+    * Column address width: 10
+    * Bank-address width: 3
+    * Enable DM pins
+    * DQS # Enable
+    * **Memory Initialization Options**
+      * Mirror Addressing: 1 per chip select: 0
+      * (off) Address and command parity
+      * Burst Length: Burst chop 4 or 8 (on the fly)
+      * Read burst Type: Sequential
+      * DLL precharge power down: DLL off
+      * Memory CAS latency setting: 7
+      * Output drive strength setting: RZQ/6
+      * ODT Rtt nominal value: RZQ/6
+      * Auto selfrefresh method: Manual
+      * Selfrefresh temperature: Normal
+      * Memory write CAS latency setting: 7
+      * Dynamic ODT (Rtt_WR) value: Dynamic ODT off
+  * **Memory Timing**
+    * tIS (base): 175 ps
+    * tIH (base): 250 ps
+    * tDS (base): 50 ps
+    * tDH (base): 125 ps
+    * tDQSQ: 120 ps
+    * tQH: 0.38 cycles
+    * tDQSCK: 400 ps
+    * tDQSS: 0.25 cycles
+    * tQSH: 0.38 cycles
+    * tDSH: 0.2 cycles
+    * tDSS: 0.2 cycles
+    * tINIT: 500 us
+    * tMRD (tMRW): 4 cycles
+    * tRAS: 35 ns
+    * tRCD: 13.75 ns
+    * tRP: 13.75 ns
+    * tREFI (tREFIab): 7.8 us
+    * tRFC (tRFCab): 300 ns
+    * tWR: 15 ns
+    * tWTR: 4 cycles
+    * tFAW: 37.5 ns
+    * tRRD: 7.5 ns
+    * tRTP: 7.5 ns
