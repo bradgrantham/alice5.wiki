@@ -38,3 +38,10 @@
 [PDF](https://www.intel.com/content/dam/www/programmable/us/en/pdfs/literature/hb/cyclone-v/cv_5v4.pdf)
 
 * Clock, reset, FPGA manager, bridges, ARM, memory controller
+
+# Volume 4: Device Basics
+
+[PDF](https://www.intel.co.jp/content/dam/altera-www/global/ja_JP/pdfs/literature/hb/cyclone-v/cv_5v5.pdf)
+
+* Memory blocks, DSP blocks, PLLs, I/O (pull-ups, etc.), Differential transmitters, memory interfaces, configuration, security, JTAG, power
+* Transceiver details
