@@ -10,9 +10,9 @@ When creating an HPS module in Quartus Platform Designer (Qsys) for the DE10-Nan
   * **FPGA-to-HPS SDRAM interface**
     * f2h_sdram0: Avalon-MM bidirectional, 256 bits
   * **Resets**
-    * Enable FGPA-to-HPS debug reset request
-    * Enable FGPA-to-HPS warm reset request
-    * Enable FGPA-to-HPS cold reset request
+    * Enable FPGA-to-HPS debug reset request
+    * Enable FPGA-to-HPS warm reset request
+    * Enable FPGA-to-HPS cold reset request
   * **DMA Peripheral Request**
     * All "No"
   * **Interrupts**
@@ -117,7 +117,7 @@ When creating an HPS module in Quartus Platform Designer (Qsys) for the DE10-Nan
       * All unchecked
       * HPS-to-FPGA user 0 clock frequency: 100 MHz
       * HPS-to-FPGA user 1 clock frequency: 100 MHz
-      * HPS-to-FPGA user 2 clock frequency: 100 MHz
+      * HPS-to-FPGA user 2 clock frequency: 160 MHz
 * **SDRAM**
   * SDRAM Protocol: DDR3
   * **PHY Settings**
