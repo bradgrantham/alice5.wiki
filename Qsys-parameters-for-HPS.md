@@ -21,4 +21,4 @@ When creating an HPS module in Qsys for the DE10-Nano, use these parameters:
       * All off
   * **EMAC ptp interface**
     * All off
-
+* **Peripheral Pins** tab
