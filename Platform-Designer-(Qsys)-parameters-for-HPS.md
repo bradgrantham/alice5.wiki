@@ -1,4 +1,4 @@
-When creating an HPS module in Qsys for the DE10-Nano, use these parameters:
+When creating an HPS module in Quartus Platform Designer (Qsys) for the DE10-Nano, use these parameters:
 
 * **FPGA Interfaces**
   * **General**
