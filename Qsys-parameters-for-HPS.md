@@ -1,6 +1,6 @@
 When creating an HPS module in Qsys for the DE10-Nano, use these parameters:
 
-* **FPGA Interfaces** tab
+* **FPGA Interfaces**
   * **General**
     * Enable System Trace Macrocell hardware events
   * **AXI Bridges**
@@ -21,7 +21,7 @@ When creating an HPS module in Qsys for the DE10-Nano, use these parameters:
       * All off
   * **EMAC ptp interface**
     * All off
-* **Peripheral Pins** tab
+* **Peripheral Pins**
   * **Ethernet Media Access Controller**
     * EMAC0 pin: Unused
     * EMAC0 mode: N/A
@@ -72,6 +72,53 @@ When creating an HPS module in Qsys for the DE10-Nano, use these parameters:
   * **Trace Port Interface Unit**
     * TRACE pin: Unused
     * TRACE mode: N/A
+* **HPS Clocks**
+  * **Input Clocks**
+    * **External Clock Sources**
+      * EOSC1 clock frequency: 25.0 MHz
+      * EOSC2 clock frequency: 25.0 MHz
+    * **FPGA-to-HPS PLL Reference Clocks**
+      * Both disabled
+      * Both 0 MHz
+    * **Peripheral FPGA Clocks**
+      * All 100 MHz
+  * **Output Clocks**
+    * **Clock Sources**
+      * Peripheral PLL reference clock source: EOSC1 clock
+      * SDMMC clock source: Peripheral NAND SDMMC clock
+      * NAND clock source: Peripheral NAND SDMMC clock
+      * QSPI clock source: Main QSPI clock
+      * L4MP clock source: Peripheral base clock
+      * L4SP clock source: Peripheral base clock
+    * **Main PLL Output Clocks - Desired Frequencies**
+      * Default MPU clock frequency: 800 MHz
+      * Use default MPU clock frequency
+      * MPU clock frequency: 800 MHz
+      * L3 MP clock frequency: 200 MHz
+      * L3 SP clock frequency: 100 MHz
+      * Debug AT clock frequency: 25 MHz
+      * Debug clock frequency: 12.5 MHz
+      * Debug trace clock frequency: 25 MHz
+      * L4 MP clock frequency: 100 MHz
+      * L4 SP clock frequency: 100 MHz
+      * Configuration/HPS-to-FPGA user 0 clock frequency: 100 MHz
+    * **Peripheral PLL Output Clocks - Desired Frequencies**
+      * SDMMC clock frequency: 200 MHz
+      * NAND clock frequency: 12.5 MHz
+      * QSPI clock frequency: 370 MHz
+      * EMAC0 clock frequency: 250 MHz
+      * EMAC1 clock frequency: 250 MHz
+      * USB clock frequency: 200 MHz
+      * SPI clock frequency: 200 MHz
+      * CAN0 clock frequency: 100 MHz
+      * CAN1 clock frequency: 100 MHz
+      * GPIO debounce clock frequency: 32000 Hz
+    * **HPS-to-FPGA User Clocks**
+      * All unchecked
+      * HPS-to-FPGA user 0 clock frequency: 100 MHz
+      * HPS-to-FPGA user 1 clock frequency: 100 MHz
+      * HPS-to-FPGA user 2 clock frequency: 100 MHz
+
 
 
 
