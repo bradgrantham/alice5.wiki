@@ -1,4 +1,3 @@
-
 1. Install Windows 10 or Ubuntu 18.04.
 1. [Install Quartus Lite 18.1](http://fpgasoftware.intel.com/18.1/?edition=lite&download_manager=direct&platform=windows). (I also downloaded but didn’t install ModelSim and Cyclone V files. Not sure if it’s necessary to download them. They seem to install as part of the Quartus install, but I don’t know if they’re bundled with Quartus or if the Quartus installer uses the files I downloaded.)
     * Windows: Install into `C:\`.
@@ -17,3 +16,5 @@
 This will add two lines to the programmer interface, one for the HPS and one for the FPGA. Click the FPGA one and click “Change File”. Select the `.sof` file you compiled earlier.
     1. Select that row’s “Program/Configure” checkbox to make sure it’s on.
     1. Click “Start”.
+
+See also [the Quartus User Guide: Design Optimization](https://www.intel.com/content/dam/www/programmable/us/en/pdfs/literature/ug/ug-qpp-design-optimization.pdf)
