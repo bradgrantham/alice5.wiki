@@ -14,6 +14,13 @@ More pixel throughput
   * 1D table lookup
   * taylor / newton series iteration
   * texture lookup
+  * Are there pairs or phrases of instructions we use frequently that can be reduced? 
+* hyperthreading (if instruction stalls in long FPU op or texture lookup, bring in other thread of execution)
+  * balance number of threads against how long instructions tend to stall
+* make slow items explicitly asynchronous
+* fuse ops (e.g. pair of instructions that perform 32-bit immediate load)
+  * Potentially use C extension (compressed 16-bit operations) and fuse two adjacent 16-bit instructions 
+  * https://en.wikichip.org/wiki/macro-operation_fusion#RISC-V
 
 Better area usage (more cores and may allow faster clock)
 * share high-area components among cores (FPU, integer divider, texture cache)
@@ -26,9 +33,3 @@ Better area usage (more cores and may allow faster clock)
 * Use C extension (compressed 16-bit operations) to reduce amount of memory used for instructions
   * C provides only integer instructions and control flow.
   * Might bring in a handful of % - 5% was reported for SPECInt2006 but mostly integer...
-
-Yikes
-* hyperthreading (if instruction stalls in long FPU op or texture lookup, bring in other thread of execution)
-* fuse ops (e.g. pair of instructions that perform 32-bit immediate load)
-  * Potentially use C extension (compressed 16-bit operations) and fuse two adjacent 16-bit instructions 
-  * https://en.wikichip.org/wiki/macro-operation_fusion#RISC-V
