@@ -15,6 +15,7 @@ More pixel throughput
   * taylor / newton series iteration
   * texture lookup
   * Are there pairs or phrases of instructions we use frequently that can be reduced? 
+  * implement sophisticated instructions with vendor library: sqrt, inv sqrt, tan, sin, cos, atan, exp, log, pow
 * hyperthreading (if instruction stalls in long FPU op or texture lookup, bring in other thread of execution)
   * balance number of threads against how long instructions tend to stall
 * make slow items explicitly asynchronous
