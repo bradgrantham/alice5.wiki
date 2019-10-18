@@ -18,3 +18,9 @@ This will add two lines to the programmer interface, one for the HPS and one for
     1. Click “Start”.
 
 See also [the Quartus User Guide: Design Optimization](https://www.intel.com/content/dam/www/programmable/us/en/pdfs/literature/ug/ug-qpp-design-optimization.pdf)
+
+# Quartus workarounds
+
+After selecting "IP Catalog" from the Tools menu, a separate window may not open.  Look for a pane entitled `IP Catalog` on the right side of the Quartus window; IP Catalog may already be open. 
+
+When generating an IP Core with the MegaWizard, resize the window before you do anything else.  [Otherwise MegaWizard may hang](https://www.intel.com/content/www/us/en/programmable/support/support-resources/knowledge-base/tools/2018/why-does-the-megawizard-got-hang-.html).
