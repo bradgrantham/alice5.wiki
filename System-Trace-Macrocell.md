@@ -1,0 +1,1 @@
+The System Trace Macrocell (STM) is a block in the [[Cyclone V SoC]]. It hangs off the L3 Main Switch with a 32-bit bus. It's an interface that allows the FPGA fabric to send hardware events to be stored in the HPS trace data. This is for debugging to the host computer, I think.
