@@ -2,8 +2,13 @@ When creating an HPS module in Quartus Platform Designer (Qsys) for the DE10-Nan
 
 * **FPGA Interfaces**
   * **General**
+    * See "General Interfaces" (page 27-2, table 27-1) in volume 3 of the [[Cyclone V Handbook]] for details.
+    * Enable MPU standby and event signals
+      * So the FPGA can know the standby state of the ARM.
+    * Enable general purpose signals
+      * This is for the pair of 32-bit signals between the ARM and the FPGA (`h2f_gp` and `f2h_gp`).
     * Enable [[System Trace Macrocell]] hardware events
-      * The STM (System Trace Macrocell) has 28 event pins (`f2h_stm_hw_events[28]`) for FPGA to trigger events to it. I believe this is for debugging from the host computer.
+      * The STM (System Trace Macrocell) has 28 event pins (`f2h_stm_hw_events[28]`) for FPGA to trigger events to it. I believe this is for debugging from the host computer, and we don't use it ourselves.
   * **AXI Bridges**
     * FPGA-to-HPS: 64 bits
     * HPS-to-FPGA: 64 bits
