@@ -38,6 +38,7 @@
 [PDF](https://www.intel.com/content/dam/www/programmable/us/en/pdfs/literature/hb/cyclone-v/cv_5v4.pdf)
 
 * Clock, reset, FPGA manager, bridges, ARM, memory controller
+* How to instantiate the HPS module in Platform Designer (chapter 27).
 
 # Volume 4: Device Basics
 
