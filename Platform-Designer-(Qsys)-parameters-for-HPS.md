@@ -3,7 +3,7 @@ When creating an HPS module in Quartus Platform Designer (Qsys) for the DE10-Nan
 * **FPGA Interfaces**
   * **General**
     * Enable [[System Trace Macrocell]] hardware events
-      * The STM (System Trace Macrocell) has 28 event pins (`f2h_stm_hw_events[28]`) for FPGA to trigger events to it.
+      * The STM (System Trace Macrocell) has 28 event pins (`f2h_stm_hw_events[28]`) for FPGA to trigger events to it. I believe this is for debugging from the host computer.
   * **AXI Bridges**
     * FPGA-to-HPS: 64 bits
     * HPS-to-FPGA: 64 bits
