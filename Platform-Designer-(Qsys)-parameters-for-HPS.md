@@ -210,5 +210,14 @@ When creating an HPS module in Quartus Platform Designer (Qsys) for the DE10-Nan
       * Maximum skew within address and command bus: 0.02 ns
       * Average delay difference between address and command and CK: 0 ns
 
+# Minimal HPS configuration
 
-     
+You can turn off much of the above. Keep the memory settings the same.
+
+1. Generate the files from Platform Designer.
+2. Add the `.qip` file to your project (Project -> Add/Remove files in project).
+3. Uncomment out the `define ENABLE_HPS` line at the top of the top-level file.
+4. Add the `hps/hps_inst.v` file to your top level and fill in the parameters.
+5. Run analysis and synthesis (Processing -> Start -> Start Analysis and Synthesis).
+6. Run the TCL script to add the SDRAM constraints (Tools -> Tcl Scripts -> `hps/synthesis/submodules/hps_sdram_p0_pin_assignments.tcl`).
+7. Compile the project.
