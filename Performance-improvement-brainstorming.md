@@ -1,7 +1,10 @@
 More pixel throughput
 * what compiler optimizations are likely and possible?
-  * elide reads of temps that were immediately previously spilled
-  * use the RISC-V ABI - save temps in callers and not callees
+  * elide reads of temps that were immediately previously spilled (is it any quicker to `mov`?)
+    * Saw this in lk.s: `flw f13, gl_FragCoord+8(x0)   ; r10084 = (r1064)` followed immediately by `flw f13, gl_FragCoord+12(x0)  ; r10085 = (r1064)`
+  * remove `jal`s to the very next address
+    * Saw this in lk.s: `jal x0, block2840` followed immediately by `block2840:`
+  * use the RISC-V ABI - save temps in callers and not callees, Callee saves means have to save all temps whether they're being used or not
   * inline library functions that
     * are frequently called 
     * have large push and pop cost relative to operation
