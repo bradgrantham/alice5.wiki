@@ -1,9 +1,25 @@
 More pixel throughput
+* implement `fmadd` and used in compiled output etc to free up one temp register
 * what compiler optimizations are likely and possible?
+  * call `fsqrt.s` instead of invoking library function
   * elide reads of temps that were immediately previously spilled (is it any quicker to `mov`?)
     * Saw this in lk.s: `flw f13, gl_FragCoord+8(x0)   ; r10084 = (r1064)` followed immediately by `flw f13, gl_FragCoord+12(x0)  ; r10085 = (r1064)`
   * remove `jal`s to the very next address
     * Saw this in lk.s: `jal x0, block2840` followed immediately by `block2840:`
+  * Saw  
+    `flw f12, .C575(x0)            ; r11358 = constant r575`  
+    `flw f13, .V11538(x0)          ; r11540 = (r11538)`  
+    `fmul.s f12, f13, f12          ; r10137 = fmul.s r11540 r11358`  
+    `flw f13, .C575(x0)            ; r11359 = constant r575`  
+    `flw f14, .V11454(x0)          ; r11457 = (r11454)`  
+    `fmul.s f13, f14, f13          ; r10138 = fmul.s r11457 r11359`  
+    `flw f14, .C575(x0)            ; r11360 = constant r575`  
+    `flw f15, .V11466(x0)          ; r11469 = (r11466)`  
+    `fmul.s f14, f15, f14          ; r10139 = fmul.s r11469 r11360`  
+    `flw f15, .C317(x0)            ; r11242 = constant r317`  
+    which loads the float constant 4.0 into three different registers and immediately discards; could compiler swizzle to avoid this?
+  * Combine adjacent `sp` operations
+    * Saw this in lk.s: `addi sp, sp, 8` followed immediately by `addi sp, sp, -28`
   * use the RISC-V ABI - save temps in callers and not callees, Callee saves means have to save all temps whether they're being used or not
   * inline library functions that
     * are frequently called 
@@ -18,6 +34,9 @@ More pixel throughput
     * `fsgnj.s fB, fA, fA` = pure fmove
     * `fsw fA, B(x0)` = pure move to memory address B
     * `flw fB, A(x0)` = pure move from memory address A
+    * `addi xB, x0, A` = pure register move
+    * `lw xB, 0(xA)` = pure indirection load through register A
+    * read from a location previously written = move from previous src register to current dest register
   * https://en.wikichip.org/wiki/macro-operation_fusion#RISC-V
 * multiple cores
 * Use llvm as backend to get optimization
@@ -29,16 +48,17 @@ More pixel throughput
   * Use gcc or llvm RISC-V to get vectorization
   * _I dunno - if decode and int ALU is already a small percentage of area, this won't help much
 * custom instructions to replace long instruction sequences
-  * _But this will come at the cost of some area, so could reduce number of cores._
+  * _This will come at the cost of some area, so could reduce number of cores_
   * 1D table lookup
   * taylor / newton series iteration
   * texture lookup
   * Are there pairs or phrases of instructions we use frequently that can be reduced? 
-  * implement sophisticated instructions with vendor library: sqrt, inv sqrt, tan, sin, cos, atan, exp, log, pow
+  * implement sophisticated instructions with vendor IP: sqrt, inv sqrt, tan, sin, cos, atan, exp, log, pow
+    * Could be a wash for clock cycles but may be able to use less area per core because some RAM used for constant tables
 
 Better area usage (more cores)
 * set all dials in Quartus to maximum (and run on a Linode or high-clock system)
-* share high-area components among cores (FPU, integer divider, texture cache)
+* share high-area components among groups of cores (FPU, integer divider, texture cache)
 * shrink instruction "RAM" size (e.g. can 8K work for most shaders?)
   * Use C extension (compressed 16-bit operations) to reduce amount of memory used for instructions
     * C provides only integer instructions and control flow.
