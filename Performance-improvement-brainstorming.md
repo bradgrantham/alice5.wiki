@@ -2,11 +2,17 @@ More pixel throughput
 * what compiler optimizations are likely and possible?
   * elide reads of temps that were immediately previously spilled
   * use the RISC-V ABI - save temps in callers and not callees
+  * inline library functions that
+    * are frequently called 
+    * have large push and pop cost relative to operation
 * hyperthreading (if instruction stalls in long FPU op or texture lookup, bring in other thread of execution)
   * balance number of threads against how long instructions tend to stall
 * make slow items explicitly asynchronous
 * fuse ops (e.g. pair of instructions that perform 32-bit immediate load)
-  * Potentially use C extension (compressed 16-bit operations) and fuse two adjacent 16-bit instructions 
+  * Potentially use C extension (compressed 16-bit operations) and fuse two adjacent 16-bit instructions
+  * special operations could be decoded and issued as simplified operations, skipping ALU or FPU
+    * `and xb, xa, xa` = pure move
+    * `fsgnj.s fb, fa, fa` = pure fmove
   * https://en.wikichip.org/wiki/macro-operation_fusion#RISC-V
 * multiple cores
 * Use llvm as backend to get optimization
