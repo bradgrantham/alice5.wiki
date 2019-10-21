@@ -11,8 +11,10 @@ More pixel throughput
 * fuse ops (e.g. pair of instructions that perform 32-bit immediate load)
   * Potentially use C extension (compressed 16-bit operations) and fuse two adjacent 16-bit instructions
   * special operations could be decoded and issued as simplified operations, skipping ALU or FPU
-    * `and xb, xa, xa` = pure move
-    * `fsgnj.s fb, fa, fa` = pure fmove
+    * `and xB, xA, xA` = pure move
+    * `fsgnj.s fB, fA, fA` = pure fmove
+    * `fsw fA, B(x0)` = pure move to memory address B
+    * `flw fB, A(x0)` = pure move from memory address A
   * https://en.wikichip.org/wiki/macro-operation_fusion#RISC-V
 * multiple cores
 * Use llvm as backend to get optimization
