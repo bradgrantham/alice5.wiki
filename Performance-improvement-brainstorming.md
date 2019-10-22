@@ -42,10 +42,9 @@ More pixel throughput
     * read from a location previously written = move from previous src register to current dest register
   * https://en.wikichip.org/wiki/macro-operation_fusion#RISC-V
 * Use llvm as backend to get optimization
-* figure out long poles in FPU and pipeline those
-* pipeline the main shader core (fetch, decode, execute)
+* pipeline (fetch, decode, execute)
 * custom instructions to replace long instruction sequences
-  * _This will come at the cost of some area, so could reduce number of cores_
+  * _This will come at the cost of some area, so could end up reducing number of cores_
   * 1D table lookup
   * taylor / newton series iteration
   * texture lookup
