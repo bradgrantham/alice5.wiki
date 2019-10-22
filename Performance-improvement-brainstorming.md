@@ -27,7 +27,7 @@ More pixel throughput
     * have large push and pop cost relative to operation
 * hyperthreading (if instruction stalls in long FPU op or texture lookup, bring in other thread of execution)
   * balance number of threads against how long instructions tend to stall
-* make slow items explicitly asynchronous
+* make slow items explicitly asynchronous in code, like texture lookup
 * fuse ops (e.g. pair of instructions that perform 32-bit immediate load)
   * Potentially use C extension (compressed 16-bit operations) and fuse two adjacent 16-bit instructions
   * special operations could be decoded and issued as simplified operations, skipping ALU or FPU
@@ -42,10 +42,6 @@ More pixel throughput
 * Use llvm as backend to get optimization
 * figure out long poles in FPU and pipeline those
 * pipeline the main shader core (fetch, decode, execute)
-* SIMD operation
-  * Convenient place to pipeline.  E.g. 16 clock latency for sqrt, 4x SIMD = 20 cycles to do 4 sqrts = 5 clocks/sqrt
-  * vector extension or custom instructions?
-    * If use vector extension, could maybe use gcc or llvm RISC-V to get vectorization, but probably better to do in our compiler
 * custom instructions to replace long instruction sequences
   * _This will come at the cost of some area, so could reduce number of cores_
   * 1D table lookup
@@ -57,7 +53,11 @@ More pixel throughput
 
 Better area usage (more cores)
 * set all dials in Quartus to maximum (and run on a Linode or high-clock system)
-* share high-area components among groups of cores (FPU, integer divider, texture cache)
+* share high-area components among groups of cores (float ops, integer divider, texture cache)
+* SIMD operation
+  * Convenient place to pipeline
+  * vector extension or custom instructions?
+    * If use vector extension, could maybe use gcc or llvm RISC-V to get vectorization, but probably better to do in our compiler
 * shrink instruction "RAM" size (e.g. can 8K work for most shaders?)
   * Use C extension (compressed 16-bit operations) to reduce amount of memory used for instructions
     * C provides only integer instructions and control flow.
