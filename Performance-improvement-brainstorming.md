@@ -1,4 +1,5 @@
 More pixel throughput
+* multiple cores
 * implement `fmadd` and used in compiled output etc to free up one temp register
 * what compiler optimizations are likely and possible?
   * call `fsqrt.s` instead of invoking library function
@@ -38,15 +39,13 @@ More pixel throughput
     * `lw xB, 0(xA)` = pure indirection load through register A
     * read from a location previously written = move from previous src register to current dest register
   * https://en.wikichip.org/wiki/macro-operation_fusion#RISC-V
-* multiple cores
 * Use llvm as backend to get optimization
 * figure out long poles in FPU and pipeline those
 * pipeline the main shader core (fetch, decode, execute)
 * SIMD operation
-  * vector extension?
-  * custom instructions?
-  * Use gcc or llvm RISC-V to get vectorization
-  * _I dunno - if decode and int ALU is already a small percentage of area, this won't help much
+  * Convenient place to pipeline.  E.g. 16 clock latency for sqrt, 4x SIMD = 20 cycles to do 4 sqrts = 5 clocks/sqrt
+  * vector extension or custom instructions?
+    * If use vector extension, could maybe use gcc or llvm RISC-V to get vectorization, but probably better to do in our compiler
 * custom instructions to replace long instruction sequences
   * _This will come at the cost of some area, so could reduce number of cores_
   * 1D table lookup
@@ -65,7 +64,7 @@ Better area usage (more cores)
     * Might bring in a handful of % - 5% was reported for SPECInt2006 but mostly integer...
 * shrink data RAM size (e.g. can 1K work for most shaders?)
 * shared multiport memory for constants (may increase length of paths from core to constant memory?)
-* 16-bit floating point precision only (may use same number of LPM modules but could do a little less if some exp and mant inputs are always GND and outputs always discarded.
+* 16-bit floating point precision only (may use same number of LPM modules but could do a little less if some exp and mant inputs are always GND and outputs always discarded).
 
 ***
 
