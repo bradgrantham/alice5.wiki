@@ -3,7 +3,7 @@ More pixel throughput
 * implement `fmadd` and used in compiled output etc to free up one temp register
 * what compiler optimizations are likely and possible?
   * call `fsqrt.s` instead of invoking library function
-  * elide reads of temps that were immediately previously spilled (is it any quicker to `mov`?), example from lk.s:  
+  * elide reads of temps that were immediately previously spilled, example from lk.s:  
     `fsw f11, .V11434(x0)          ; (r11434) = r1123`  
     `flw f11, .V11434(x0)          ; r11435 = (r11434)`  
   * Saw this in lk.s: `flw f13, gl_FragCoord+8(x0)   ; r10084 = (r1064)` followed immediately by `flw f13, gl_FragCoord+12(x0)  ; r10085 = (r1064)`
