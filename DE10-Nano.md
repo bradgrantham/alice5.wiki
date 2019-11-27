@@ -3,6 +3,7 @@ Resources:
 * [Product page](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&No=1046)
 * [Downloads](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&No=1046&PartNo=4)
 * [Digikey resource page](https://www.digikey.com/eewiki/display/linuxonarm/DE10-Nano+Kit)
+* [Getting started with the Terasic DE10-Nano](https://www.glennklockwood.com/sysadmin-howtos/terasic-de10-nano.html) (covers getting a new SD card image)
 
 Lawrence has a revision C.
 
