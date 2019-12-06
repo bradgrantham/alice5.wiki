@@ -45,7 +45,7 @@ More pixel throughput
 * pipeline (fetch, decode, execute)
 * custom instructions to replace long instruction sequences
   * _This will come at the cost of some area, so could end up reducing number of cores_
-  * 1D table lookup
+  * 1D table lookup with or without interpolation
   * taylor / newton series iteration
   * texture lookup
   * Are there pairs or phrases of instructions we use frequently that can be reduced? 
