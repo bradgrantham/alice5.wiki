@@ -1,3 +1,5 @@
+[Current and extrapolated performance and required improvements](https://docs.google.com/spreadsheets/d/1aspuWF_Kz0JoPkPPy_2MGOmbow69j_fzW_CEZoR2EgA/edit?usp=sharing) - A spreadsheet with current clock counts per shader, power-of-two improvements required to reach 5fps, extrapolated performance with high-impact improvements, and power-of-two improvements required to reach 5fps for extrapolated performance.
+
 More pixel throughput
 * multiple cores
 * implement `fmadd` and used in compiled output etc to free up one temp register
