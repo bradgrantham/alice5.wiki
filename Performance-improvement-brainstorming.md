@@ -3,7 +3,6 @@
 ## More pixel throughput
 * multiple cores
 * implement `fmadd` and used in compiled output etc to free up one temp register
-* what compiler optimizations are likely and possible?
 * hyperthreading (if instruction stalls in long FPU op or texture lookup, bring in other thread of execution)
   * balance number of threads against how long instructions tend to stall
 * make slow items explicitly asynchronous in code, like texture lookup
