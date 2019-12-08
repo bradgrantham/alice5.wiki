@@ -49,13 +49,30 @@
 
 ### Instruction set and compiler improvement
 `emu` reports that `wetrock` requires 14643293783 instructions for a 320 x 180 image.  That's 254224 instructions per pixel on average.
+* `wetrock`s assembly has 5886 lines not including library.s
+* 1362 are `flw` or `fsw` through `sp`
+* 693 are loads from constants (`.Cnnn(x0)`)
+* 434 are `jal` to a library routine
+* 159 are `flw` or `fsw` to and from variable storage (`.Vnnn(x0)`)
 Possibilities
+* use some kind of special notation for loading constants (every use of a constant requires a load)
+  * maybe special instruction loads truncated 24-bit float immediate inside the instruction into a float register
+    * would need to make sure no precision is lost by truncation
 * change instruction set so more registers are available (less spilling)
-* use special register range for constants (every use of a constant requires a load)
 * call `fsqrt.s` instead of invoking library function
 * elide reads of temps that were immediately previously spilled, example from lk.s:  
   `fsw f11, .V11434(x0)          ; (r11434) = r1123`  
   `flw f11, .V11434(x0)          ; r11435 = (r11434)`  
+* combine move and store, e.g.
+  `fsgnj.s f11, f10, f10         ; r1677 = r10135`
+  `fsw f11, .V11466(x0)          ; (r11466) = r1677`
+  could be combined into `fsw f10, .V11466(x0)          ; (r11466) = r10135`
+* Saw this in wetrock.s:
+  `fsw f11, .V11454(x0)          ; (r11454) = r1675   (save contents of f11)`
+  `fsgnj.s f11, f10, f10         ; r1677 = r10135     (move f10 to f11)`
+  `fsw f11, .V11466(x0)          ; (r11466) = r1677   (save contents of f11 to V11466)`
+  `flw f11, .V11454(x0)          ; r11456 = (r11454)  (restore contents of f11)`
+  could be compressed into `fsw f10, .V11466(x0)          ; (r11466) = r10135`
 * Saw this in lk.s: `flw f13, gl_FragCoord+8(x0)   ; r10084 = (r1064)` followed immediately by `flw f13, gl_FragCoord+12(x0)  ; r10085 = (r1064)`
 * remove `jal`s to the very next address
   * Saw this in lk.s: `jal x0, block2840` followed immediately by `block2840:`
