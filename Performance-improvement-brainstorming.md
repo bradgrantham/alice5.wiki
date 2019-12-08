@@ -1,6 +1,6 @@
 [Current and extrapolated performance and required improvements](https://docs.google.com/spreadsheets/d/1aspuWF_Kz0JoPkPPy_2MGOmbow69j_fzW_CEZoR2EgA/edit?usp=sharing) - A spreadsheet with current clock counts per shader, power-of-two improvements required to reach 5fps, extrapolated performance with high-impact improvements, and power-of-two improvements required to reach 5fps for extrapolated performance.
 
-### More pixel throughput
+## More pixel throughput
 * multiple cores
 * implement `fmadd` and used in compiled output etc to free up one temp register
 * what compiler optimizations are likely and possible?
@@ -29,7 +29,7 @@
   * implement sophisticated instructions with vendor IP: sqrt, inv sqrt, tan, sin, cos, atan, exp, log, pow
     * Could be a wash for clock cycles but may be able to use less area per core because some RAM used for constant tables
 
-### Better area usage (more cores)
+## Better area usage (more cores)
 * set all dials in Quartus to maximum (and run on a Linode or high-clock system)
 * share high-area components among groups of cores (float ops, integer divider, texture cache)
 * SIMD operation
@@ -47,14 +47,15 @@
 * 16-bit floating point precision only (may use same number of LPM modules but could do a little less if some exp and mant inputs are always GND and outputs always discarded).
   * maybe fewer cycles of latency
 
-### Instruction set and compiler improvement
+## Instruction set and compiler improvement
 `emu` reports that `wetrock` requires 14643293783 instructions for a 320 x 180 image.  That's 254224 instructions per pixel on average.
 * `wetrock`s assembly has 5886 lines not including library.s
 * 1362 are `flw` or `fsw` through `sp`
 * 693 are loads from constants (`.Cnnn(x0)`)
 * 434 are `jal` to a library routine
 * 159 are `flw` or `fsw` to and from variable storage (`.Vnnn(x0)`)
-Possibilities
+
+### Possibilities
 * use some kind of special notation for loading constants (every use of a constant requires a load)
   * maybe special instruction loads truncated 24-bit float immediate inside the instruction into a float register
     * would need to make sure no precision is lost by truncation
