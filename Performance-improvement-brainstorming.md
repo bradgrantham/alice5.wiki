@@ -8,16 +8,18 @@
 * make slow items explicitly asynchronous in code, like texture lookup
 * fuse ops (e.g. pair of instructions that perform 32-bit immediate load)
   * Potentially use C extension (compressed 16-bit operations) and fuse two adjacent 16-bit instructions
-  * special operations could be decoded and issued as simplified operations, skipping ALU or FPU
-    * `and xB, xA, xA` = pure move
-    * `fsgnj.s fB, fA, fA` = pure fmove
-    * `fsw fA, B(x0)` = pure move to memory address B
-    * `flw fB, A(x0)` = pure move from memory address A
-    * `addi xB, x0, A` = pure register move
+    * Possibly get 2 instructions per cycle peak
+  * Special operations could be decoded and issued as simplified operations, skipping ALU or FPU
+    * `and xB, xA, xA` = pure move, skip ALU
+    * `fsgnj.s fB, fA, fA` = pure fmove, skip sign operation
+    * `fsw fA, B(x0)` = pure move to memory address B, skip EAC (effective address calculation)
+    * `flw fB, A(x0)` = pure move from memory address A, skip EAC
+    * `addi xB, x0, A` = pure register load from immediate, skip ALU
     * `lw xB, 0(xA)` = pure indirection load through register A
+    * Skipping ALU and EAC gains a clock
     * read from a location previously written = move from previous src register to current dest register
   * https://en.wikichip.org/wiki/macro-operation_fusion#RISC-V
-* Use llvm as backend to get optimization
+* Use llvm as backend to get LLVM optimizations
 * pipeline (fetch, decode, execute)
 * custom instructions to replace long instruction sequences
   * _This will come at the cost of some area, so could end up reducing number of cores_
@@ -25,7 +27,7 @@
   * taylor / newton series iteration
   * texture lookup
   * Are there pairs or phrases of instructions we use frequently that can be reduced? 
-  * implement sophisticated instructions with vendor IP: sqrt, inv sqrt, tan, sin, cos, atan, exp, log, pow
+  * implement math instructions with vendor IP: sqrt, inv sqrt, tan, sin, cos, atan, exp, log, pow
     * Could be a wash for clock cycles but may be able to use less area per core because some RAM used for constant tables
 
 ## Better area usage (more cores)
