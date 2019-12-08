@@ -36,20 +36,22 @@
   * Convenient place to pipeline
   * vector extension or custom instructions?
     * If use vector extension, could maybe use gcc or llvm RISC-V to get vectorization, but probably better to do in our compiler
-* shrink instruction "RAM" size (e.g. can 8K work for most shaders?)
+* shrink instruction "RAM" size - but wetrock and flirt both have > 32K instruction segment
   * Use C extension (compressed 16-bit operations) to reduce amount of memory used for instructions
     * C provides only integer instructions and control flow.
     * Might bring in a handful of % - 5% was reported for SPECInt2006 but mostly integer...
-* shrink data RAM size (e.g. can 1K work for most shaders?)
+  * shared multiport memory for instruction RAM
+    * may need to increase width of instruction RAM so more can be read by one core per clock to decrease contention
+* shrink data RAM size (e.g. can 4K work for most shaders?)
 * shared multiport memory for constants (may increase length of paths from core to constant memory?)
 * 16-bit floating point precision only (may use same number of LPM modules but could do a little less if some exp and mant inputs are always GND and outputs always discarded).
+  * maybe fewer cycles of latency
 
 ### Instruction set and compiler improvement
 `emu` reports that `wetrock` requires 14643293783 instructions for a 320 x 180 image.  That's 254224 instructions per pixel on average.
 Possibilities
 * change instruction set so more registers are available (less spilling)
 * use special register range for constants (every use of a constant requires a load)
-* inline library calls (no push, pop)
 * call `fsqrt.s` instead of invoking library function
 * elide reads of temps that were immediately previously spilled, example from lk.s:  
   `fsw f11, .V11434(x0)          ; (r11434) = r1123`  
@@ -73,6 +75,8 @@ Possibilities
   * Saw this in lk.s: `addi sp, sp, 8` followed immediately by `addi sp, sp, -28`
 * use the RISC-V ABI - save temps in callers and not callees, Callee saves means have to save all temps whether they're being used or not
 * inline library functions that have large push and pop cost relative to operation
+  * skip push and pop
+  * skip math on sp to make stack space
 
 ***
 
