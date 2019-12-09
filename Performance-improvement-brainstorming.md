@@ -39,7 +39,7 @@
     * If use vector extension, could maybe use gcc or llvm RISC-V to get vectorization, but probably better to do in our compiler
 * shrink instruction "RAM" size - but wetrock and flirt both have > 32K instruction segment
   * Use C extension (compressed 16-bit operations) to reduce amount of memory used for instructions
-    * C provides only integer instructions and control flow.
+    * But C extension provides only integer instructions and control flow.
     * Might bring in a handful of % - 5% was reported for SPECInt2006 but mostly integer...
   * shared multiport memory for instruction RAM
     * may need to increase width of instruction RAM so more can be read by one core per clock to decrease contention
