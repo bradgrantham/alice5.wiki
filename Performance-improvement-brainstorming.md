@@ -65,15 +65,15 @@
 * elide reads of temps that were immediately previously spilled, example from lk.s:  
   `fsw f11, .V11434(x0)          ; (r11434) = r1123`  
   `flw f11, .V11434(x0)          ; r11435 = (r11434)`  
-* combine move and store, e.g.
-  `fsgnj.s f11, f10, f10         ; r1677 = r10135`
-  `fsw f11, .V11466(x0)          ; (r11466) = r1677`
+* combine move and store, e.g.  
+  `fsgnj.s f11, f10, f10         ; r1677 = r10135`  
+  `fsw f11, .V11466(x0)          ; (r11466) = r1677`  
   could be combined into `fsw f10, .V11466(x0)          ; (r11466) = r10135`
-* Saw this in wetrock.s:
-  `fsw f11, .V11454(x0)          ; (r11454) = r1675   (save contents of f11)`
-  `fsgnj.s f11, f10, f10         ; r1677 = r10135     (move f10 to f11)`
-  `fsw f11, .V11466(x0)          ; (r11466) = r1677   (save contents of f11 to V11466)`
-  `flw f11, .V11454(x0)          ; r11456 = (r11454)  (restore contents of f11)`
+* Saw this in wetrock.s:  
+  `fsw f11, .V11454(x0)          ; (r11454) = r1675   (save contents of f11)`  
+  `fsgnj.s f11, f10, f10         ; r1677 = r10135     (move f10 to f11)`  
+  `fsw f11, .V11466(x0)          ; (r11466) = r1677   (save contents of f11 to V11466)`  
+  `flw f11, .V11454(x0)          ; r11456 = (r11454)  (restore contents of f11)`  
   could be compressed into `fsw f10, .V11466(x0)          ; (r11466) = r10135`
 * Saw this in lk.s: `flw f13, gl_FragCoord+8(x0)   ; r10084 = (r1064)` followed immediately by `flw f13, gl_FragCoord+12(x0)  ; r10085 = (r1064)`
 * remove `jal`s to the very next address
