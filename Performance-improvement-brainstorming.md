@@ -62,6 +62,9 @@
     * would need to make sure no precision is lost by truncation
 * change instruction set so more registers are available (less spilling)
 * call `fsqrt.s` instead of invoking library function
+* combine two instructions that amounted to a move and then an op to the same reg:  
+  `fsgnj.s f24, f21, f21         ; r1532 = r10135`  
+  `fsgnjn.s f24, f24, f24        ; r1533 = fsgnjn.s r1532 r1532`  
 * elide reads of temps that were immediately previously spilled, example from lk.s:  
   `fsw f11, .V11434(x0)          ; (r11434) = r1123`  
   `flw f11, .V11434(x0)          ; r11435 = (r11434)`  
