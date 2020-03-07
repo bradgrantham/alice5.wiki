@@ -1,7 +1,7 @@
 [Current and extrapolated performance and required improvements](https://docs.google.com/spreadsheets/d/1aspuWF_Kz0JoPkPPy_2MGOmbow69j_fzW_CEZoR2EgA/edit?usp=sharing) - A spreadsheet with current clock counts per shader, power-of-two improvements required to reach 5fps, extrapolated performance with high-impact improvements, and power-of-two improvements required to reach 5fps for extrapolated performance.
 
 ## More pixel throughput
-* multiple cores
+* ✔ multiple cores (_created 5 cores_)
 * implement `fmadd` and used in compiled output etc to free up one temp register
 * hyperthreading (if instruction stalls in long FPU op or texture lookup, bring in other thread of execution)
   * balance number of threads against how long instructions tend to stall
@@ -37,15 +37,16 @@
   * Convenient place to pipeline
   * vector extension or custom instructions?
     * If use vector extension, could maybe use gcc or llvm RISC-V to get vectorization, but probably better to do in our compiler
-* shrink instruction "RAM" size - but wetrock and flirt both have > 32K instruction segment
-  * Use C extension (compressed 16-bit operations) to reduce amount of memory used for instructions
-    * But C extension provides only integer instructions and control flow.
-    * Might bring in a handful of % - 5% was reported for SPECInt2006 but mostly integer...
-  * shared multiport memory for instruction RAM
-    * may need to increase width of instruction RAM so more can be read by one core per clock to decrease contention
-* shrink data RAM size (e.g. can 4K work for most shaders?)
+* ✔ shrink instruction "RAM" size - but wetrock and flirt both have > 16K instruction segment (_reduced instruction RAM to 32K_)
+* Use C extension (compressed 16-bit operations) to reduce amount of memory used for instructions
+  * But C extension provides only integer instructions and control flow.
+  * Might bring in a handful of % - 5% was reported for SPECInt2006 but mostly integer...
+* shared multiport memory for instruction RAM
+  * may need to increase width of instruction RAM so more can be read by one core per clock to decrease contention
+* ✔ shrink data RAM size (e.g. can 4K work for most shaders?) (_reduced data RAM to 8K_)
 * shared multiport memory for constants (may increase length of paths from core to constant memory?)
 * 16-bit floating point precision only (may use same number of LPM modules but could do a little less if some exp and mant inputs are always GND and outputs always discarded).
+  * ✔ _reduced mantissa by always clearing and discarding 2 least-significant bits_
   * maybe fewer cycles of latency
 
 ## Instruction set and compiler improvement
@@ -61,7 +62,7 @@
   * maybe special instruction loads truncated 24-bit float immediate inside the instruction into a float register
     * would need to make sure no precision is lost by truncation
 * change instruction set so more registers are available (less spilling)
-* call `fsqrt.s` instead of invoking library function
+* ✔ call `fsqrt.s` instead of invoking library function
 * combine two instructions that amounted to a move and then an op to the same reg:  
   `fsgnj.s f24, f21, f21         ; r1532 = r10135`  
   `fsgnjn.s f24, f24, f24        ; r1533 = fsgnjn.s r1532 r1532`  
@@ -102,5 +103,4 @@
 
 ***
 
-Done
-* use Altera modules for mult, div, add_sub, and sqrt
+* use Altera modules for mult, div, add_sub, and sqrt (_notably could not be compiled with Verilator, so abandoned_)
